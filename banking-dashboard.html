@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — banking dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1A2B;
+    --ink-2:#16233A;
+    --ink-3:#1E2C46;
+    --hair: rgba(243,241,234,0.10);
+    --hair-strong: rgba(243,241,234,0.18);
+    --brass:#C9A24B;
+    --brass-dim:#8A6E32;
+    --paper:#F3F1EA;
+    --paper-dim:#B7BAC4;
+    --paper-mute:#7C8194;
+    --sage:#7FB48A;
+    --sage-bg:rgba(127,180,138,0.12);
+    --rose:#C97066;
+    --rose-bg:rgba(201,112,102,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:480px;margin:0 auto;padding:0 0 48px;}
+
+  /* header */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 20px 14px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:30px;height:30px;border:1px solid var(--brass);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Source Serif 4',serif;color:var(--brass);font-size:15px;
+  }
+  .brand-name{font-family:'Source Serif 4',serif;font-size:16px;letter-spacing:0.02em;}
+  .avatar{
+    width:34px;height:34px;border-radius:50%;background:var(--ink-3);
+    border:1px solid var(--hair-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--paper-dim);font-weight:500;
+  }
+
+  /* security stamp / signature element */
+  .stamp-row{
+    display:flex;align-items:center;gap:8px;
+    margin:0 20px 18px;padding:9px 12px;
+    border:1px solid var(--hair-strong);border-radius:2px;
+    background:var(--ink-2);
+  }
+  .stamp{
+    width:22px;height:22px;border-radius:50%;
+    border:1px solid var(--sage);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--sage);font-size:11px;flex-shrink:0;
+  }
+  .stamp-text{font-size:11.5px;color:var(--paper-dim);letter-spacing:0.03em;}
+  .stamp-text b{color:var(--paper);font-weight:500;}
+  .stamp-time{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--paper-mute);}
+
+  /* balance hero */
+  .hero{margin:6px 20px 22px;}
+  .hero-label{
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--paper-mute);margin-bottom:6px;
+  }
+  .hero-amount{
+    font-family:'Source Serif 4',serif;font-weight:500;
+    font-size:42px;letter-spacing:-0.01em;display:flex;align-items:baseline;gap:6px;
+  }
+  .hero-amount .cents{font-size:22px;color:var(--paper-dim);}
+  .hero-sub{
+    display:flex;align-items:center;gap:6px;margin-top:8px;
+    font-size:12.5px;color:var(--sage);
+  }
+  .hero-sub .dim{color:var(--paper-mute);}
+
+  /* quick actions */
+  .actions{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    margin:0 20px 26px;
+  }
+  .action{
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    padding:12px 4px;border:1px solid var(--hair);border-radius:3px;
+    background:var(--ink-2);cursor:pointer;
+  }
+  .action:active{background:var(--ink-3);}
+  .action-ic{
+    width:30px;height:30px;border-radius:50%;
+    border:1px solid var(--hair-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:var(--brass);
+  }
+  .action-label{font-size:10.5px;color:var(--paper-dim);text-align:center;}
+
+  /* section heading */
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin:0 20px 12px;
+  }
+  .section-title{
+    font-family:'Source Serif 4',serif;font-size:16px;color:var(--paper);
+  }
+  .section-link{font-size:12px;color:var(--brass-dim);}
+
+  /* product tiles: payments loans investments cards */
+  .tiles{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin:0 20px 28px;
+  }
+  .tile{
+    border:1px solid var(--hair);border-radius:3px;
+    background:var(--ink-2);padding:14px 14px 12px;
+  }
+  .tile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .tile-ic{font-size:15px;color:var(--brass);}
+  .tile-tag{font-size:9.5px;letter-spacing:0.05em;text-transform:uppercase;color:var(--paper-mute);}
+  .tile-name{font-size:12.5px;color:var(--paper-dim);margin-bottom:3px;}
+  .tile-value{font-family:'Source Serif 4',serif;font-size:19px;color:var(--paper);}
+  .tile-delta{font-size:11px;margin-top:4px;}
+  .up{color:var(--sage);} .down{color:var(--rose);}
+
+  /* ledger — the signature element: statement-style transaction list */
+  .ledger{
+    margin:0 20px 26px;
+    border:1px solid var(--hair-strong);border-radius:3px;
+    background:var(--ink-2);overflow:hidden;
+  }
+  .ledger-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 16px;border-bottom:1px solid var(--hair-strong);
+  }
+  .ledger-title{font-family:'Source Serif 4',serif;font-size:14px;}
+  .ledger-run{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--paper-mute);}
+  .lrow{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 16px;border-bottom:1px dashed var(--hair);
+    position:relative;
+  }
+  .lrow:last-child{border-bottom:none;}
+  .lrow-ic{
+    width:32px;height:32px;border-radius:50%;flex-shrink:0;
+    background:var(--ink-3);border:1px solid var(--hair-strong);
+    display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--paper-dim);
+  }
+  .lrow-mid{flex:1;min-width:0;}
+  .lrow-name{font-size:13.5px;color:var(--paper);margin-bottom:2px;}
+  .lrow-meta{font-size:11px;color:var(--paper-mute);font-family:'IBM Plex Mono',monospace;}
+  .lrow-amt{font-family:'Source Serif 4',serif;font-size:14.5px;white-space:nowrap;}
+  .lrow-run{
+    position:absolute;right:16px;bottom:-1px;
+    font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--paper-mute);
+    transform:translateY(11px);
+  }
+
+  /* footer note */
+  .footnote{
+    margin:0 20px;padding-top:16px;border-top:1px solid var(--hair);
+    font-size:11px;color:var(--paper-mute);line-height:1.6;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-name">Meridian</div>
+    </div>
+    <div class="avatar" title="Anilreddy">AR</div>
+  </div>
+
+  <div class="stamp-row">
+    <div class="stamp">&#10003;</div>
+    <div class="stamp-text">Session verified &middot; <b>device recognised</b></div>
+    <div class="stamp-time">09:41 GMT</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-label">Anilreddy &middot; Total balance</div>
+    <div class="hero-amount">₹24,318<span class="cents">.52</span></div>
+    <div class="hero-sub"><span>&#8593; ₹1,204.10</span><span class="dim">&nbsp;this month across 4 accounts</span></div>
+  </div>
+
+  <div class="actions">
+    <div class="action">
+      <div class="action-ic">&#8594;</div>
+      <div class="action-label">Send</div>
+    </div>
+    <div class="action">
+      <div class="action-ic">&#8600;</div>
+      <div class="action-label">Request</div>
+    </div>
+    <div class="action">
+      <div class="action-ic">&#8942;</div>
+      <div class="action-label">Pay bill</div>
+    </div>
+    <div class="action">
+      <div class="action-ic">+</div>
+      <div class="action-label">Top up</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-title">Your products</div>
+    <div class="section-link">Manage</div>
+  </div>
+  <div class="tiles">
+    <div class="tile">
+      <div class="tile-top"><span class="tile-ic">&#9679;</span><span class="tile-tag">Cards</span></div>
+      <div class="tile-name">Everyday debit</div>
+      <div class="tile-value">₹3,842</div>
+      <div class="tile-delta down">&#8595; ₹312 this week</div>
+    </div>
+    <div class="tile">
+      <div class="tile-top"><span class="tile-ic">&#9670;</span><span class="tile-tag">Investments</span></div>
+      <div class="tile-name">Growth portfolio</div>
+      <div class="tile-value">₹11,206</div>
+      <div class="tile-delta up">&#8593; 2.4% this month</div>
+    </div>
+    <div class="tile">
+      <div class="tile-top"><span class="tile-ic">&#9633;</span><span class="tile-tag">Loans</span></div>
+      <div class="tile-name">Home loan</div>
+      <div class="tile-value">₹1,86,420</div>
+      <div class="tile-delta">Next payment in 6 days</div>
+    </div>
+    <div class="tile">
+      <div class="tile-top"><span class="tile-ic">&#9651;</span><span class="tile-tag">Payments</span></div>
+      <div class="tile-name">Scheduled</div>
+      <div class="tile-value">3 due</div>
+      <div class="tile-delta">Totalling ₹612.40</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-title">Statement</div>
+    <div class="section-link">View all</div>
+  </div>
+  <div class="ledger">
+    <div class="ledger-head">
+      <span class="ledger-title">Recent activity</span>
+      <span class="ledger-run">running balance</span>
+    </div>
+
+    <div class="lrow">
+      <div class="lrow-ic">&#8594;</div>
+      <div class="lrow-mid">
+        <div class="lrow-name">Payroll deposit</div>
+        <div class="lrow-meta">Aug 25 &middot; Acme Studio</div>
+      </div>
+      <div class="lrow-amt up">+₹4,120.00</div>
+      <div class="lrow-run">bal ₹24,318.52</div>
+    </div>
+
+    <div class="lrow">
+      <div class="lrow-ic">&#8942;</div>
+      <div class="lrow-mid">
+        <div class="lrow-name">Home loan payment</div>
+        <div class="lrow-meta">Aug 24 &middot; Autopay</div>
+      </div>
+      <div class="lrow-amt down">&minus;₹1,842.00</div>
+      <div class="lrow-run">bal ₹20,198.52</div>
+    </div>
+
+    <div class="lrow">
+      <div class="lrow-ic">&#9670;</div>
+      <div class="lrow-mid">
+        <div class="lrow-name">Portfolio auto-invest</div>
+        <div class="lrow-meta">Aug 22 &middot; Growth portfolio</div>
+      </div>
+      <div class="lrow-amt down">&minus;₹500.00</div>
+      <div class="lrow-run">bal ₹22,040.52</div>
+    </div>
+
+    <div class="lrow">
+      <div class="lrow-ic">&#9679;</div>
+      <div class="lrow-mid">
+        <div class="lrow-name">Card purchase &middot; Fjord Coffee</div>
+        <div class="lrow-meta">Aug 22 &middot; **** 4471</div>
+      </div>
+      <div class="lrow-amt down">&minus;₹6.40</div>
+      <div class="lrow-run">bal ₹22,540.52</div>
+    </div>
+
+    <div class="lrow">
+      <div class="lrow-ic">&#8600;</div>
+      <div class="lrow-mid">
+        <div class="lrow-name">Transfer from savings</div>
+        <div class="lrow-meta">Aug 20 &middot; Internal</div>
+      </div>
+      <div class="lrow-amt up">+₹1,000.00</div>
+      <div class="lrow-run">bal ₹22,546.92</div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    Every entry above carries a running balance, the same way a paper statement would &mdash; so a security check or a dispute never requires re-deriving the math.
+  </div>
+
+</div>
+</body>
+</html>
